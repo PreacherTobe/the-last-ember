@@ -315,7 +315,7 @@ function statBlock(f){
     ${f.legendary?`<div class="sb-section-label">Legendary Actions</div>${f.legendary.map(l=>`<div class="sb-trait">• ${esc(l)}</div>`).join("")}`:""}
     ${f.lair?`<div class="sb-section-label">Lair Actions</div>${f.lair.map(l=>`<div class="sb-trait">• ${esc(l)}</div>`).join("")}`:""}
     ${f.tactics?`<div class="threshold warn" style="margin-top:var(--s3)">${ic("ic-dragon")} <b>Tactics:</b> ${esc(f.tactics)}</div>`:""}
-    ${typeof f.form==="number"?`<button class="btn primary" data-load-villain="${f.form}" style="margin-top:var(--s3)">${ic("ic-init")} Add this form to the tracker</button>`:""}
+    ${(f.form!=null && (typeof f.form==="number" || f.cr!=null))?`<button class="btn primary" data-load-villain="${esc(f.form)}" style="margin-top:var(--s3)">${ic("ic-init")} Add this form to the tracker</button>`:""}
   </div>`;
 }
 
